@@ -10,6 +10,10 @@ import llm_handler # New Integration
 app = Flask(__name__)
 CORS(app) # Enable CORS for development
 
+@app.route('/')
+def health_check():
+    return jsonify({"status": "Agri AI API is running!"}), 200
+
 def blur_check(image_bytes, threshold=100.0):
     """
     Stage 1: Blur Detection (Laplacian Variance Method)
@@ -136,5 +140,5 @@ def chat():
         return jsonify({"error": str(e), "success": False}), 500
 
 if __name__ == '__main__':
-    # Threaded=True for responsiveness
-    app.run(debug=True, port=5000, threaded=True)
+    # Listen on all interfaces (0.0.0.0) so it's reachable on local network
+    app.run(host='0.0.0.0', port=5000, debug=True, threaded=True)
